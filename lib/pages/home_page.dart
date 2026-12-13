@@ -1,6 +1,7 @@
 import "package:material_ui/material_ui.dart";
 
 import "../widgets/exam_tile.dart";
+import "../widgets/total_exam_number.dart";
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -22,14 +23,22 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Распоред за испити")),
-      body: ListView(
-        children: list_of_exams
-            .map((exam) => ExamTile(
-              subject: exam["subject"] ?? "",
-              date: exam["date"] ?? ""
-            ))
-            .toList(),
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              children: list_of_exams
+                  .map(
+                    (exam) => ExamTile(
+                      subject: exam['subject'] ?? '',
+                      date: exam['date'] ?? '',
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+          TotalExamNumber(exam_count: list_of_exams.length),
+        ],
       ),
     );
   }
