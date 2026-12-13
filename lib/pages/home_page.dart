@@ -1,13 +1,15 @@
 import "package:material_ui/material_ui.dart";
 
+import "../widgets/exam_tile.dart";
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   static const list_of_exams = [
-    {'subject': 'SP', 'date': ""},
-    {'subject': 'OOP', 'date': "", 'room': "", 'time': ""},
-    {'subject': 'VVKN', 'date': "", 'room': "", 'time': ""},
-    {'subject': 'VP', 'date': "", 'room': "", 'time': ""},
+    {'subject': 'SP', 'date': "21-01-2027"},
+    {'subject': 'OOP', 'date': "22-02-2027", 'room': "", 'time': ""},
+    {'subject': 'VVKN', 'date': "26-07_2027", 'room': "", 'time': ""},
+    {'subject': 'VP', 'date': "31-02-2027", 'room': "", 'time': ""},
     {'subject': 'EIMT', 'date': "", 'room': "", 'time': ""},
     {'subject': 'MIS', 'date': "", 'room': "", 'time': ""},
     {'subject': 'TNS', 'date': "", 'room': "", 'time': ""},
@@ -23,7 +25,10 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(title: const Text("Распоред за испити")),
       body: ListView(
         children: list_of_exams
-            .map((exam) => Text(exam["subject"] ?? ""))
+            .map((exam) => ExamTile(
+              subject: exam["subject"] ?? "",
+              date: exam["date"] ?? ""
+            ))
             .toList(),
       ),
     );
