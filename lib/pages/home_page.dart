@@ -26,6 +26,18 @@ class HomePage extends StatelessWidget {
     return date.split("-").reversed.join();
   }
 
+  bool checkExamPassed(String? date) {
+    String parsedDate = sortKey(date);
+    if(parsedDate == "null") return false;
+
+    final examDate = DateTime.parse(parsedDate);
+
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+
+    return examDate.isBefore(today);
+  }
+
   @override
   Widget build(BuildContext context) {
 
@@ -49,7 +61,8 @@ final sortedExams = [...listOfExams]
                         subject: exam['subject'] ?? '',
                         date: exam['date'] ?? '',
                         room: exam['room'] ?? '',
-                        time: exam['time'] ?? ''
+                        time: exam['time'] ?? '',
+                        isExamPassed: checkExamPassed(exam['date'] ?? "")
                       ),
                     )
                     .toList(),

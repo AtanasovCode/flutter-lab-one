@@ -7,18 +7,24 @@ class ExamTile extends StatelessWidget {
     required this.date,
     required this.room,
     required this.time,
+    required this.isExamPassed
   });
 
   final String subject;
   final String date;
   final String room;
   final String time;
+  final bool isExamPassed;
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: const Color.fromARGB(255, 57, 54, 54),
+      color: isExamPassed ? const Color.fromARGB(255, 39, 37, 37) : const Color.fromARGB(255, 66, 63, 63),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(color: Color.fromARGB(255, 100, 99, 99)),
+        borderRadius: BorderRadius.circular(22)
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
