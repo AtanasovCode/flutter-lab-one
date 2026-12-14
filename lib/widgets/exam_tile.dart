@@ -14,7 +14,6 @@ class ExamTile extends StatelessWidget {
   final String room;
   final String time;
 
-
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -22,20 +21,30 @@ class ExamTile extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column( // flexDirection: 'column'
+        child: Column(
+          // flexDirection: 'column'
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 64, // gap: 32
           children: [
             // top left
-            Text(time.isEmpty ? '—' : time),
+            Row(
+              children: [
+                Icon(
+                  Icons.watch,
+                  size: 20,
+                  color: Colors.blueGrey,
+                ),
+                Padding(
+                  padding: EdgeInsets.only(left: 8),
+                  child: Text(time.isEmpty ? '—' : time),
+                ),
+              ],
+            ),
 
             Text(
               subject,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
 
             // bottom left and bottom right
@@ -45,28 +54,28 @@ class ExamTile extends StatelessWidget {
                 Row(
                   children: [
                     Icon(
-                      Icons.calendar_month, 
+                      Icons.calendar_month,
                       size: 20,
-                      color: const Color.fromARGB(255, 161, 150, 150)
-                      ),
+                      color: const Color.fromARGB(255, 161, 150, 150),
+                    ),
                     Padding(
                       padding: EdgeInsets.only(left: 8),
-                      child: Text(date.isEmpty ? '—' : date)
+                      child: Text(date.isEmpty ? '—' : date),
                     ),
-                  ]
+                  ],
                 ),
                 Row(
                   children: [
                     Icon(
-                      Icons.lock_clock,
+                      Icons.meeting_room,
                       size: 20,
-                      color: const Color.fromARGB(255, 161, 150, 150)
+                      color: const Color.fromARGB(255, 161, 150, 150),
                     ),
                     Padding(
                       padding: EdgeInsets.only(left: 8),
-                      child: Text(room.isEmpty ? '—' : room)
-                    )
-                  ]
+                      child: Text(room.isEmpty ? '—' : room),
+                    ),
+                  ],
                 ),
               ],
             ),
