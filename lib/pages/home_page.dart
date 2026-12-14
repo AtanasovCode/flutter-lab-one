@@ -1,3 +1,4 @@
+
 import "package:material_ui/material_ui.dart";
 
 import "../widgets/exam_tile.dart";
@@ -23,24 +24,31 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView(
-              children: listOfExams
-                  .map(
-                    (exam) => ExamTile(
-                      subject: exam['subject'] ?? '',
-                      date: exam['date'] ?? '',
-                      room: exam['room'] ?? '',
-                      time: exam['time'] ?? ''
-                    ),
-                  )
-                  .toList(),
+      appBar: AppBar(
+        backgroundColor: const Color.fromARGB(255, 0, 0, 0),
+        title: Text("Распоред за испити - 257018")
+      ),
+      body: Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                children: listOfExams
+                    .map(
+                      (exam) => ExamTile(
+                        subject: exam['subject'] ?? '',
+                        date: exam['date'] ?? '',
+                        room: exam['room'] ?? '',
+                        time: exam['time'] ?? ''
+                      ),
+                    )
+                    .toList(),
+              ),
             ),
-          ),
-          TotalExamNumber(examCount: listOfExams.length),
-        ],
+            TotalExamNumber(examCount: listOfExams.length),
+          ],
+        ),
       ),
     );
   }
