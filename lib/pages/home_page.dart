@@ -10,8 +10,8 @@ class HomePage extends StatelessWidget {
   static const listOfExams = [
     {'subject': 'Структурно Програмирање', 'date': "21-01-2027", 'room': "Лаб. 3", 'time': "11:00 - 11:30"},
     {'subject': 'Објектно Ориентирано Програмирање', 'date': "22-02-2027", 'room': "Лаб. 138", 'time': "13:00 - 13:30"},
-    {'subject': 'Вовед во Компјутерски Науки', 'date': "26-07_2027", 'room': "Лаб. 200аб", 'time': "15:30 - 16:45"},
-    {'subject': 'Веб Програмирање', 'date': "31-02-2027", 'room': "Лаб. 138", 'time': "08:00 - 10:00"},
+    {'subject': 'Вовед во Компјутерски Науки', 'date': "26-12-2026", 'room': "Лаб. 200аб", 'time': "15:30 - 16:45"},
+    {'subject': 'Веб Програмирање', 'date': "01-02-2027", 'room': "Лаб. 138", 'time': "08:00 - 10:00"},
     {'subject': 'Електронска и Мобилна Трговија', 'date': "11-01-2027", 'room': "Лаб. 117", 'time': "10:00 - 10:30"},
     {'subject': 'Мобилни Информативни Системи', 'date': "12-01-2027", 'room': "Лаб. 200в", 'time': "16:45 - 17:30"},
     {'subject': 'Тестирање на Софтвер', 'date': "12-12-2026", 'room': "Лаб. 200в", 'time': "18:00 - 18:45"},
@@ -21,8 +21,17 @@ class HomePage extends StatelessWidget {
     {'subject': 'Физика', 'date': "10-12-2026", 'room': "Лаб. 138", 'time': "15:30 - 17:00"},
   ];
 
+  String sortKey(String? date) {
+    if(date == null || date.isEmpty) return "null";
+    return date.split("-").reversed.join();
+  }
+
   @override
   Widget build(BuildContext context) {
+
+final sortedExams = [...listOfExams]
+  ..sort((a, b) => sortKey(a['date']).compareTo(sortKey(b['date'])));
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 0, 0, 0),
@@ -34,7 +43,7 @@ class HomePage extends StatelessWidget {
           children: [
             Expanded(
               child: ListView(
-                children: listOfExams
+                children: sortedExams
                     .map(
                       (exam) => ExamTile(
                         subject: exam['subject'] ?? '',
