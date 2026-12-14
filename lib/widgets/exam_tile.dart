@@ -14,6 +14,7 @@ class ExamTile extends StatelessWidget {
   final String room;
   final String time;
 
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -41,7 +42,19 @@ class ExamTile extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(date.isEmpty ? '—' : date),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.calendar_month, 
+                      size: 20,
+                      color: const Color.fromARGB(255, 161, 150, 150)
+                      ),
+                    Padding(
+                      padding: EdgeInsets.only(left: 8),
+                      child: Text(date.isEmpty ? '—' : date)
+                    ),
+                  ]
+                ),
                 Text(room.isEmpty ? '—' : room),
               ],
             ),
