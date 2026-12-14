@@ -11,7 +11,7 @@ class TotalExamNumber extends StatelessWidget {
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color.fromARGB(221, 108, 89, 89),
+        color: Colors.black,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Row(

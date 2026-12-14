@@ -30,7 +30,7 @@ class ExamTile extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  Icons.watch,
+                  Icons.lock_clock,
                   size: 20,
                   color: Colors.blueGrey,
                 ),
