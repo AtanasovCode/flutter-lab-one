@@ -1,5 +1,7 @@
 import "package:material_ui/material_ui.dart";
 
+import "../pages/exam_details_page.dart";
+
 class ExamTile extends StatelessWidget {
   const ExamTile({
     super.key,
@@ -22,70 +24,85 @@ class ExamTile extends StatelessWidget {
       color: isExamPassed ? const Color.fromARGB(255, 39, 37, 37) : const Color.fromARGB(255, 66, 63, 63),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       shape: RoundedRectangleBorder(
-        side: const BorderSide(color: Color.fromARGB(255, 100, 99, 99)),
+        side: const BorderSide(color: Colors.white),
         borderRadius: BorderRadius.circular(22)
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          // flexDirection: 'column'
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 64, // gap: 32
-          children: [
-            // top left
-            Row(
-              children: [
-                Icon(
-                  Icons.lock_clock,
-                  size: 20,
-                  color: Colors.blueGrey,
-                ),
-                Padding(
-                  padding: EdgeInsets.only(left: 8),
-                  child: Text(time.isEmpty ? '—' : time),
-                ),
-              ],
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ExamDetailsPage(
+                subject: subject,
+                date: date,
+                room: room,
+                time: time,
+              ),
             ),
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            // flexDirection: 'column'
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 64, // gap: 32
+            children: [
+              // top left
+              Row(
+                children: [
+                  Icon(
+                    Icons.lock_clock,
+                    size: 20,
+                    color: Colors.blueGrey,
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(left: 8),
+                    child: Text(time.isEmpty ? '—' : time),
+                  ),
+                ],
+              ),
 
-            Text(
-              subject,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
+              Text(
+                subject,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
 
-            // bottom left and bottom right
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.calendar_month,
-                      size: 20,
-                      color: const Color.fromARGB(255, 161, 150, 150),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(left: 8),
-                      child: Text(date.isEmpty ? '—' : date),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.meeting_room,
-                      size: 20,
-                      color: const Color.fromARGB(255, 161, 150, 150),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(left: 8),
-                      child: Text(room.isEmpty ? '—' : room),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
+              // bottom left and bottom right
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.calendar_month,
+                        size: 20,
+                        color: const Color.fromARGB(255, 161, 150, 150),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(left: 8),
+                        child: Text(date.isEmpty ? '—' : date),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.meeting_room,
+                        size: 20,
+                        color: const Color.fromARGB(255, 161, 150, 150),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(left: 8),
+                        child: Text(room.isEmpty ? '—' : room),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
