@@ -55,7 +55,19 @@ class ExamTile extends StatelessWidget {
                     ),
                   ]
                 ),
-                Text(room.isEmpty ? '—' : room),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.lock_clock,
+                      size: 20,
+                      color: const Color.fromARGB(255, 161, 150, 150)
+                    ),
+                    Padding(
+                      padding: EdgeInsets.only(left: 8),
+                      child: Text(room.isEmpty ? '—' : room)
+                    )
+                  ]
+                ),
               ],
             ),
           ],
