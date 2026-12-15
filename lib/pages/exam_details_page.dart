@@ -1,3 +1,4 @@
+
 import "package:material_ui/material_ui.dart";
 
 class ExamDetailsPage extends StatelessWidget {
@@ -14,13 +15,20 @@ class ExamDetailsPage extends StatelessWidget {
 
   String two(int n) => n.toString().padLeft(2, "0");
 
+  String formatDate(DateTime date) {
+    return "${two(date.day)}-${two(date.month)}-${date.year}";
+  }
+
+  String formatTime(DateTime date) {
+    return "${two(date.hour)}:${two(date.minute)}";
+  }
+
   String getTimeUntilExam() {
     final difference = date.difference(DateTime.now());
-    if(difference.isNegative) return "Испитот е поминат";
+    if (difference.isNegative) return "Испитот е поминат";
 
     final days = difference.inDays;
     final fullHours = difference.inHours;
-
     final finalHours = fullHours - days * 24;
 
     return "$days дена, $finalHours часа.";
@@ -31,16 +39,79 @@ class ExamDetailsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(subject)),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.only(top: 64),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 16,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(subject, style: Theme.of(context).textTheme.headlineSmall),
-            Text("Датум: ${two(date.day)}-${two(date.month)}-${date.year}"),
-            Text("Време: ${two(date.hour)}:${two(date.minute)}"),
-            Text("Просторија: ${rooms.isEmpty ? '—' : rooms.join(", ")}"),
-            Text(getTimeUntilExam())
+            Center(
+              child: Text(
+                subject,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.all(16),
+              child: Table(
+                border: TableBorder.all(
+                  color: Colors.white,
+                  width: 1,
+                ),
+                children: [
+                  TableRow(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Text("Датум:"),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Text(formatDate(date)),
+                      ),
+                    ],
+                  ),
+                  TableRow(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Text("Време:"),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Text(formatTime(date)),
+                      ),
+                    ],
+                  ),
+                  TableRow(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Text("Просторија:"),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Text(rooms[0]),
+                      ),
+                    ],
+                  ),
+                  TableRow(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Text("Преостанато време:"),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Text(getTimeUntilExam()),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
