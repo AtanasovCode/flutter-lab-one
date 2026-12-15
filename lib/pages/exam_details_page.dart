@@ -5,33 +5,17 @@ class ExamDetailsPage extends StatelessWidget {
     super.key,
     required this.subject,
     required this.date,
-    required this.room,
-    required this.time,
+    required this.rooms,
   });
 
   final String subject;
-  final String date;
-  final String room;
-  final String time;
+  final DateTime date;
+  final List<String> rooms;
 
+  String two(int n) => n.toString().padLeft(2, "0");
 
   String getTimeUntilExam() {
-    if(date.isEmpty || time.isEmpty) return "null";
-
-    final examStartTime = time.split(" - ").first.trim(); // get '13:00' if the time is '13:00 - 13:30'
-    final [startHour, endHour] = examStartTime.split(":");
-
-    final [day, month, year] = date.split("-");
-
-    final examStart = DateTime(
-      int.parse(year),
-      int.parse(month),
-      int.parse(day),
-      int.parse(startHour),
-      int.parse(endHour)
-    );
-
-    final difference = examStart.difference(DateTime.now());
+    final difference = date.difference(DateTime.now());
     if(difference.isNegative) return "Испитот е поминат";
 
     final days = difference.inDays;
@@ -53,9 +37,9 @@ class ExamDetailsPage extends StatelessWidget {
           spacing: 16,
           children: [
             Text(subject, style: Theme.of(context).textTheme.headlineSmall),
-            Text("Датум: ${date.isEmpty ? '—' : date}"),
-            Text("Време: ${time.isEmpty ? '—' : time}"),
-            Text("Просторија: ${room.isEmpty ? '—' : room}"),
+            Text("Датум: ${two(date.day)}-${two(date.month)}-${date.year}"),
+            Text("Време: ${two(date.hour)}:${two(date.minute)}"),
+            Text("Просторија: ${rooms.isEmpty ? '—' : rooms.join(", ")}"),
             Text(getTimeUntilExam())
           ],
         ),
