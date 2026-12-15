@@ -44,12 +44,12 @@ final listOfExams = [
   ),
   Exam(
     subject: 'Тестирање на Софтвер',
-    date: DateTime(2026, 12, 12, 18, 0),
+    date: DateTime(2026, 18, 12, 18, 0),
     rooms: ['Лаб. 200в'],
   ),
   Exam(
     subject: 'Бизнис и Менаџмент',
-    date: DateTime(2026, 12, 15, 10, 0),
+    date: DateTime(2026, 12, 21, 10, 0),
     rooms: ['Лаб. 3'],
   ),
   Exam(
