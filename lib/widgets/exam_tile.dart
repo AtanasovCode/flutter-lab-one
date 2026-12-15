@@ -7,16 +7,16 @@ class ExamTile extends StatelessWidget {
     super.key,
     required this.subject,
     required this.date,
-    required this.room,
-    required this.time,
+    required this.rooms,
     required this.isExamPassed
   });
 
   final String subject;
-  final String date;
-  final String room;
-  final String time;
+  final DateTime date;
+  final List<String> rooms;
   final bool isExamPassed;
+
+  String two(int n) => n.toString().padLeft(2, "0");
 
   @override
   Widget build(BuildContext context) {
@@ -35,8 +35,7 @@ class ExamTile extends StatelessWidget {
               builder: (context) => ExamDetailsPage(
                 subject: subject,
                 date: date,
-                room: room,
-                time: time,
+                rooms: rooms,
               ),
             ),
           );
@@ -58,7 +57,7 @@ class ExamTile extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.only(left: 8),
-                    child: Text(time.isEmpty ? '—' : time),
+                    child: Text("${two(date.hour)}:${two(date.minute)}"),
                   ),
                 ],
               ),
@@ -82,7 +81,7 @@ class ExamTile extends StatelessWidget {
                       ),
                       Padding(
                         padding: EdgeInsets.only(left: 8),
-                        child: Text(date.isEmpty ? '—' : date),
+                        child: Text("${two(date.day)}-${two(date.month)}-${date.year}"),
                       ),
                     ],
                   ),
@@ -95,7 +94,7 @@ class ExamTile extends StatelessWidget {
                       ),
                       Padding(
                         padding: EdgeInsets.only(left: 8),
-                        child: Text(room.isEmpty ? '—' : room),
+                        child: Text(rooms.isEmpty ? '—' : rooms.join(", ")),
                       ),
                     ],
                   ),
