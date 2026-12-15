@@ -1,11 +1,11 @@
 class Exam {
   final String subject;
-  final DateTime dateTime;
+  final DateTime date;
   final List<String> rooms;
 
   const Exam({
     required this.subject,
-    required this.dateTime,
+    required this.date,
     required this.rooms,
   });
 }
