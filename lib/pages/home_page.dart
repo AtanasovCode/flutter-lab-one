@@ -35,7 +35,7 @@ final sortedExams = [...listOfExams]
                       (exam) => ExamTile(
                         subject: exam.subject,
                         date: exam.date,
-                        room: exam.rooms,
+                        rooms: exam.rooms,
                         isExamPassed: checkExamPassed(exam.date)
                       ),
                     )
